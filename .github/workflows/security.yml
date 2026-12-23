@@ -21,6 +21,15 @@ jobs:
           exit-code: '1'
           severity: HIGH,CRITICAL
 
+      - name: Scan the Dockerfile for misconfigurations
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          scan-type: config
+          scan-ref: .
+          format: table
+          exit-code: '1'
+          severity: MEDIUM,HIGH,CRITICAL
+
       - name: Build the image
         run: docker build -t devsecops-lab:ci .
 
