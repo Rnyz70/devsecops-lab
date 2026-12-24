@@ -7,7 +7,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         query = parse_qs(urlparse(self.path).query)
         name = query.get("name", ["friend"])[0]
-        page = "<h1>Hello " + html.escape(name) + "</h1>"
+        page = "<h1>Hi " + html.escape(name) + "</h1>"
         self.send_response(200)
         self.send_header("Content-Type", "text/html")
         self.end_headers()
