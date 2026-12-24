@@ -1,3 +1,4 @@
+import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import urlparse, parse_qs
 import html
@@ -12,4 +13,5 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(page.encode())
 
-HTTPServer(("0.0.0.0", 8000), Handler).serve_forever()
+port = int(os.environ.get("PORT", 8000))
+HTTPServer(("0.0.0.0", port), Handler).serve_forever()
